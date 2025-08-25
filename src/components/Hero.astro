@@ -1,0 +1,51 @@
+---
+import { baseUrl } from '@/utils/functions';
+const logo = baseUrl('/assets/11ty-logo.avif');
+---
+
+<section>
+  <h1>
+    20 Projects With Eleventy <img src={logo} alt='Logo' />
+  </h1>
+</section>
+<style>
+  section {
+    height: 100vh;
+  }
+
+  h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4vmax;
+    text-align: center;
+    text-wrap: balance;
+    color: transparent;
+    background-image: var(--gradient);
+    background-clip: text;
+    line-height: 20%;
+    padding: 2vmax;
+    animation: fromBlur 1s ease-in-out both;
+
+    @media (width <= 1111px) {
+      line-height: 40%;
+      width: 90%;
+    }
+
+    img {
+      all: initial;
+      width: 4vmax;
+      transform: translateY(0.3vmax);
+    }
+  }
+
+  @keyframes fromBlur {
+    0% {
+      filter: blur(10vmax);
+    }
+    100% {
+      filter: blur(0vmax);
+    }
+  }
+</style>
